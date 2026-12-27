@@ -1596,6 +1596,8 @@ absl::Status AlgebraicSimplifierVisitor::HandleBitcast(
       ShapeUtil::SameElementType(unary_op->shape(), inner_bitcast->shape()) &&
       ShapeUtil::SameElementType(inner_bitcast->shape(),
                                  inner_bitcast->operand(0)->shape()) &&
+      LayoutUtil::LayoutsInShapesEqual(unary_op->shape(),
+                                       inner_bitcast->shape()) &&
       not_tiled(*inner_bitcast) && not_tiled(*inner_bitcast->operand(0))) {
     auto new_unary = unary_op->parent()->AddInstruction(
         unary_op->CloneWithNewOperands(inner_bitcast->operand(0)->shape(),
